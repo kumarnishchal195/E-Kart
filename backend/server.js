@@ -21,12 +21,16 @@ app.use(cors({
     credentials:true
 }))
 
+app.get('/', (req, res) => {
+    res.status(200).json({ success: true, message: 'Ekart backend is running' })
+})
+
 app.use('/api/v1/user',userRoute)
 app.use('/api/v1/product',productRoute)
 app.use('/api/v1/cart',cartRoute)
 app.use('/api/v1/orders',orderRoute)
 
+connectDB()
 app.listen(PORT,()=>{
-    connectDB()
     console.log(`server is listening on ${PORT}`);
 })
