@@ -10,6 +10,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { setCart } from '@/redux/productSlice';
 import { toast } from 'sonner';
+import API_BASE_URL from '@/lib/api';
 
 const Cart = () => {
     const {cart} = useSelector(store=>store.product)
@@ -22,7 +23,7 @@ const Cart = () => {
     const navigate = useNavigate()
     const dispatch = useDispatch()
 
-    const API = "http://localhost:8000/api/v1/cart"
+    const API = `${API_BASE_URL}/api/v1/cart`
     const accessToken = localStorage.getItem("accessToken")
 
     const loadCart = async()=>{

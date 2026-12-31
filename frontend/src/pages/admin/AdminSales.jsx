@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import API_BASE_URL from '@/lib/api'
 
 const AdminSales = () => {
   const [stats, setState] = useState({
@@ -15,7 +16,7 @@ const AdminSales = () => {
   const fetchStats = async () => {
     try {
       const accessToken = localStorage.getItem("accessToken")
-      const res = await axios.get(`${import.meta.env.VITE_URL}/api/v1/orders/sales`, {
+      const res = await axios.get(`${API_BASE_URL}/api/v1/orders/sales`, {
         headers: {
           Authorization: `Bearer ${accessToken}`
         }

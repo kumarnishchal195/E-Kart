@@ -10,10 +10,14 @@ import cors from 'cors'
 
 const app = express()
 const PORT=process.env.PORT || 3000
+const allowedOrigins = [
+    process.env.FRONTEND_URL || 'https://e-kart-1-k71n.onrender.com',
+    'http://localhost:5173'
+].map(origin => origin.replace(/\/$/, ''))
 
 app.use(express.json())
 app.use(cors({
-    origin:'http://localhost:5173',
+    origin: allowedOrigins,
     credentials:true
 }))
 

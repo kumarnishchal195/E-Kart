@@ -9,6 +9,7 @@ import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
+import API_BASE_URL from '@/lib/api'
 
 const AddressForm = () => {
     const [formData, setFormData] = useState({
@@ -42,7 +43,7 @@ const AddressForm = () => {
     const handlePayment = async () => {
         const accessToken = localStorage.getItem("accessToken");
         try {
-            const { data } = await axios.post(`${import.meta.env.VITE_URL}/api/v1/orders/create-order`, {
+            const { data } = await axios.post(`${API_BASE_URL}/api/v1/orders/create-order`, {
                 products: cart?.items?.map(item => ({
                     productId: item.productId._id,
                     quantity: item.quantity
@@ -67,7 +68,7 @@ const AddressForm = () => {
 
                 handler: async function (response) {
                     try {
-                        const verifyRes = await axios.post(`${import.meta.env.VITE_URL}/api/v1/orders/verify-payment`,
+                        const verifyRes = await axios.post(`${API_BASE_URL}/api/v1/orders/verify-payment`,
                             response, {
                             headers: { Authorization: `Bearer ${accessToken}` }
                         })
@@ -85,7 +86,7 @@ const AddressForm = () => {
                 modal: {
                     ondismiss: async function () {
                         //Handle user closing the popup
-                        await axios.post(`${import.meta.env.VITE_URL}/api/v1/orders/verify-payment`, {
+                        await axios.post(`${API_BASE_URL}/api/v1/orders/verify-payment`, {
                             razorpay_order_id: data.order.id,
                             paymentFailed: true
                         }, {
@@ -105,7 +106,7 @@ const AddressForm = () => {
 
             //Listen for payment failure
             rzp.on("payment.failed", async function (response) {
-                await axios.post(`${import.meta.env.VITE_URL}/api/v1/orders/verify-payment`, {
+                await axios.post(`${API_BASE_URL}/api/v1/orders/verify-payment`, {
                     razorpay_order_id: data.order.id,
                     paymentFailed: true
                 }, {

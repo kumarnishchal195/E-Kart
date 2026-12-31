@@ -10,6 +10,7 @@ import { Loader2 } from 'lucide-react'
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'sonner'
+import API_BASE_URL from '@/lib/api'
 
 const AddProduct = () => {
     const accessToken = localStorage.getItem("accessToken")
@@ -50,7 +51,7 @@ const AddProduct = () => {
         })
         try {
             setLoading(true)
-            const res = await axios.post(`http://localhost:8000/api/v1/product/add`, formData,{
+            const res = await axios.post(`${API_BASE_URL}/api/v1/product/add`, formData,{
                 headers:{
                     Authorization:`Bearer ${accessToken}`
                 }

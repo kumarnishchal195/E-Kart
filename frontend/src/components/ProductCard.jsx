@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { toast } from 'sonner'
 import { setCart } from '@/redux/productSlice'
+import API_BASE_URL from '@/lib/api'
 
 const ProductCard = ({ product, loading }) => {
     const { productImg, productPrice, productName } = product
@@ -16,7 +17,7 @@ const ProductCard = ({ product, loading }) => {
 
     const addToCart = async(productId)=>{
         try {
-            const res = await axios.post(`http://localhost:8000/api/v1/cart/add`, {productId}, {
+            const res = await axios.post(`${API_BASE_URL}/api/v1/cart/add`, {productId}, {
                 headers:{
                     Authorization: `Bearer ${accessToken}`
                 }

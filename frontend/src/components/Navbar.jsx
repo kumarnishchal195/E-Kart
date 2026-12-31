@@ -6,6 +6,7 @@ import axios from 'axios'
 import { toast } from 'sonner'
 import { useDispatch, useSelector } from 'react-redux'
 import { setUser } from '@/redux/userSlice'
+import API_BASE_URL from '@/lib/api'
 
 const Navbar = () => {
     const {user} = useSelector(store=>store.user)
@@ -17,7 +18,7 @@ const Navbar = () => {
 
     const logoutHandler = async()=>{
         try {
-            const res = await axios.post(`http://localhost:8000/api/v1/user/logout`,{},{
+            const res = await axios.post(`${API_BASE_URL}/api/v1/user/logout`,{}, {
                 headers:{
                     Authorization:`Bearer ${accessToken}`
                 }

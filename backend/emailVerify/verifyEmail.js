@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer'
 import 'dotenv/config'
 
 export const verifyEmail = (token,email)=>{
+  const frontendUrl = (process.env.FRONTEND_URL || 'https://e-kart-1-k71n.onrender.com').replace(/\/$/, '')
    const transport = nodemailer.createTransport({
    service:'gmail',
    auth: {
@@ -17,7 +18,7 @@ export const verifyEmail = (token,email)=>{
         text: `Hi! There, You have recently visited
         our website and entered your email.
         Please follow the given link to verify your email
-        http://localhost:5173/verify/${token}
+        ${frontendUrl}/verify/${token}
         Thanks`  
     };
       transport.sendMail(mailOptions, function(error, response){

@@ -27,6 +27,7 @@ import axios from 'axios'
 import { toast } from 'sonner'
 import { setUser } from '@/redux/userSlice'
 import MyOrder from './MyOrder'
+import API_BASE_URL from '@/lib/api'
 
 
 
@@ -75,7 +76,7 @@ const Profile = () => {
             if(file){
                 formData.append("file",file)
             }
-            const res = await axios.put(`http://localhost:8000/api/v1/user/update/${userId}`,formData,{
+            const res = await axios.put(`${API_BASE_URL}/api/v1/user/update/${userId}`,formData,{
                 headers:{
                     Authorization:`Bearer ${accessToken}`,
                     "Content-Type":"multipart/form-data"

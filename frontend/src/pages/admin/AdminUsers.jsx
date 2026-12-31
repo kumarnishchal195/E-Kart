@@ -5,6 +5,7 @@ import { Edit, Eye, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { useNavigate } from 'react-router-dom'
+import API_BASE_URL from '@/lib/api'
 
 const AdminUsers = () => {
   const [users,setUsers] = useState([])
@@ -14,7 +15,7 @@ const AdminUsers = () => {
   const getAllUsers = async()=>{
     const accessToken = localStorage.getItem("accessToken")
     try {
-      const res = await axios.get(`http://localhost:8000/api/v1/user/all-user`,{
+      const res = await axios.get(`${API_BASE_URL}/api/v1/user/all-user`,{
         headers:{
           Authorization: `Bearer ${accessToken}`
         }
